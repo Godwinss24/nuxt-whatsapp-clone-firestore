@@ -1,0 +1,19 @@
+<script lang="ts" setup>
+definePageMeta({middleware: 'authenticate'})
+const loading = ref(true);
+
+onMounted(() => (loading.value = false))
+</script>
+
+<template>
+	<Loader v-if="loading" />
+	<div
+		v-else
+		class="flex overflow-y-hidden h-[calc(100vh-50px)] max-w-[1700px] mx-auto bg-left-panel"
+	>
+		<div class="fixed top-0 left-0 w-full h-36 bg-green-primary dark:bg-transparent -z-30" />
+
+		<PanelLeft />
+		<PanelRight />
+	</div>
+</template>

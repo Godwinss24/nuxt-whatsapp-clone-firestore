@@ -1,0 +1,53 @@
+{
+  "name": "nuxt-app",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare"
+  },
+  "dependencies": {
+    "@clerk/backend": "^1.13.10",
+    "@convex-vue/core": "^0.0.4",
+    "@nuxt/fonts": "^0.10.0",
+    "@nuxt/image": "^1.8.1",
+    "@nuxtjs/html-validator": "^1.8.2",
+    "@nuxtjs/tailwindcss": "^6.12.1",
+    "@pinia/nuxt": "^0.5.5",
+    "@radix-icons/vue": "^1.0.0",
+    "@vee-validate/zod": "^4.15.1",
+    "@zegocloud/zego-uikit-prebuilt": "^2.11.0",
+    "class-variance-authority": "^0.7.0",
+    "clsx": "^2.1.1",
+    "convex": "^1.16.5",
+    "firebase": "^12.0.0",
+    "lucide-vue-next": "^0.452.0",
+    "nuxt": "^3.13.0",
+    "nuxt-emoji-picker": "^1.1.0",
+    "nuxt-lucide-icons": "^1.0.5",
+    "nuxt-typed-router": "^3.7.0",
+    "openai": "^4.68.1",
+    "radix-vue": "^1.9.7",
+    "svix": "^1.37.0",
+    "tailwind-merge": "^2.5.3",
+    "tailwindcss-animate": "^1.0.7",
+    "vee-validate": "^4.15.1",
+    "vue": "latest",
+    "vue-clerk": "^0.6.18",
+    "vue-router": "latest",
+    "vue3-toastify": "^0.2.3",
+    "zod": "^4.0.15"
+  },
+  "packageManager": "yarn@1.22.22+sha512.a6b2f7906b721bba3d67d4aff083df04dad64c399707841b7acf00f6b133b7ac24255f2652fa22ae3534329dc6180534e98d17432037ff6fd140556e2bb3137e",
+  "devDependencies": {
+    "@iconify-json/radix-icons": "^1.2.1",
+    "@iconify/vue": "^4.1.2",
+    "@vueuse/core": "^11.1.0",
+    "@vueuse/nuxt": "^11.1.0",
+    "shadcn-nuxt": "^2.2.0",
+    "typescript": "^5.6.3"
+  }
+}
