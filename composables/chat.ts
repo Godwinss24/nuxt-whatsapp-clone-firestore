@@ -1,4 +1,4 @@
-import { addDoc,  collection, doc, Firestore, getDoc, getDocs, orderBy, query, serverTimestamp, setDoc, where } from "firebase/firestore";
+import { addDoc,  collection, doc, Firestore, getDoc, getDocs, onSnapshot, orderBy, query, serverTimestamp, setDoc, where } from "firebase/firestore";
 import type { Chat, IMessage } from "~/types";
 
 export const useChat = () => {
@@ -64,6 +64,9 @@ export const useChat = () => {
     
       return docRef.id; // ID of the new message
     };
+
+   
+  
     
     return {
         getChats,

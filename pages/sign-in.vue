@@ -65,8 +65,6 @@ const initiateLoginWithGoogle = async () => {
     // 🔍 Check if user exists in Firestore
     const userProfile = await findUserByEmail($db, user.email);
 
-    console.log(userProfile)
-
     if (!userProfile) {
       // Optional: redirect to onboarding or handle missing profile
       $toast.warning('User not found. Please sign up.');

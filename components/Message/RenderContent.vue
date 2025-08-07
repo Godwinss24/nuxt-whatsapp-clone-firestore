@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import type { IMessage } from '@/types'
-const props = defineProps<{ message: IMessage }>()
+const {message} = defineProps<{ message: IMessage }>()
 const emit = defineEmits<{ handleClick: [] }>()
 
 const handleClick = () => emit('handleClick')
