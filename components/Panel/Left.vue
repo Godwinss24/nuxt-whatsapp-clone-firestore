@@ -73,6 +73,7 @@ const fetchChats = async () => {
 
 		conversations.value = chats;
 
+
 	} catch (error) {
 		console.log(error);
 	}
@@ -85,53 +86,54 @@ const fetchMessages = async (chatId: string) => {
 	console.log('messages', $state.messages)
 }
 
-// const createFake = async () =>{
-// 	const userA = await findUserByEmail($db, "godwinsudoinyang@gmail.com");
-// 	const userB = await findUserByEmail($db, "bruno@mailinator.com");
-// 	if(!userA || !userB){
-// 		return
-// 	}
-// 	const chatId = `${userA.id}_${userB.id}`;
-// 	const newChat: Chat ={
-//         chatId: chatId,
-//         isGroup: false,
-//         creationTime: Date.now(),
-//         isOnline: false,
-// 		members: [userA.id, userB.id ],
-// 		name: userB.fullName?.split(' ')[0],
-// 		image: userB.profilePicture || '/placeholder.png' ,
-//         lastMessage:{
-//           creationTime: Date.now(),
-//           content: 'Hello',
-//           messageType: 'text',
-//           sender: userB.id,
-//         }
+const createFake = async () =>{
+	const userA = await findUserByEmail($db, "godwinsudoinyang@gmail.com");
+	const userB = await findUserByEmail($db, "bruno@mailinator.com");
+	if(!userA || !userB){
+		return
+	}
+	const chatId = `${userA.id}_${userB.id}`;
+	const newChat: Chat ={
+        chatId: chatId,
+        isGroup: false,
+        creationTime: Date.now(),
+        isOnline: false,
+		members: [userA.id, userB.id ],
+		name: userB.fullName?.split(' ')[0],
+		image: userB.profilePicture || '/placeholder.png' ,
+        lastMessage:{
+          creationTime: Date.now(),
+          content: 'Hello',
+          messageType: 'text',
+          sender: userB.id,
+        }
 
-//     };
+    };
 
-// 	const chatRefId = await createChat(newChat, chatId);
+	const chatRefId = await createChat(newChat, chatId);
 
-// 	if(newChat.lastMessage){
-// 		const message:IMessage = {
-// 			content: newChat.lastMessage.content,
-// 			creationTime: Date.now(),
-// 			sender: {
-// 				email: userB.email,
-// 				creationTime: Date.now(),
-// 				id: userB.id,
-// 				image: userB.profilePicture || '/placeholder.png',
-// 				isOnline: true,
-// 				tokenIdentifier: '',
-// 				name: userB.fullName?.split(' ')[0]
-// 			},
-// 			messageType: 'text'
-// 		};
+	if(newChat.lastMessage){
+		const message:IMessage = {
+			content: newChat.lastMessage.content,
+			creationTime: Date.now(),
+			sender: {
+				email: userB.email,
+				creationTime: Date.now(),
+				id: userB.id,
+				image: userB.profilePicture || '/placeholder.png',
+				isOnline: true,
+				tokenIdentifier: '',
+				name: userB.fullName?.split(' ')[0]
+			},
+			messageType: 'text'
+		};
 
-// 		addMessageToChat(chatId, message);
-// 	}
+		addMessageToChat(chatId, message);
+	}
 
-// 	console.log("Fake chat created:", chatRefId);
-// };
+	console.log("Fake chat created:", chatRefId);
+};
+
 
 onMounted(() => {
 	fetchChats()
@@ -156,7 +158,7 @@ onMounted(() => {
 						class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500 z-10"
 						:size="18"
 					/>
-					<Input  
+					<Input 
 						type="text"
 						placeholder="Search or start a new chat"
 						class="pl-10 py-2 text-sm w-full !rounded !shadow-sm !bg-gray-primary !focus-visible:ring-transparent"

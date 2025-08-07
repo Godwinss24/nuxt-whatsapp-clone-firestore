@@ -4,15 +4,39 @@ import type { Chat, IMessage } from "~/types";
 
 const { conversation } = defineProps<{ conversation: any }>()
 
-const conversationImage = computed(() => conversation?.groupImage || conversation?.image)
-const conversationName = computed(
-	() => conversation?.groupName || conversation?.name || 'Private Chat'
-)
+const conversationName = ref(conversation?.groupName || conversation?.name || 'Private Chat');
+
 const lastMessage = computed(() => conversation.lastMessage)
 const lastMessageType = computed(() => lastMessage.value?.messageType)
 
-const {findUserByEmail} = useFirebase();
+const {findUserByEmail, findUserById} = useFirebase();
 const {$db, $toast} = useNuxtApp();
+
+const conversationImage = ref<string>(conversation.image || '');
+
+const setChatImage = async () => {
+  // Only for individual chats
+  if (conversation.isGroup === false) {
+    const lastSender = conversation.lastMessage?.sender;
+    // Check if current user is the sender
+    if (lastSender === me.id) {
+      // Get the other user in the chat
+      const otherUserId = conversation.members.find((id:any) => id !== me.id);
+      if (otherUserId) {
+        const user = await getMemberDetails(otherUserId);
+        if (user?.profilePicture) {
+          conversationImage.value = user.profilePicture;
+		  conversationName.value = user.fullName?.split(' ')[0]
+          return;
+        }
+      }
+    }
+  }
+
+  // Fallback image (e.g., group image or default)
+  conversationImage.value = conversation.image || '';
+}
+
 
 const loadUser = async () => {
 	const emailCookie = useCookie('email');
@@ -31,18 +55,30 @@ const loadUser = async () => {
 		};
 		me.id = user.id;
 		me.fullName = user.fullName;
+
+		setChatImage();
+
 };
+
+const getMemberDetails = (userId: string) => {
+	return findUserById($db, userId);
+}
+
 const {getChatById, getMessagesForChat} = useChat();
-const {clearMessages, updateChat, updateMessage} = myMessageStore();
+const {clearMessages, updateChat, getMessages, updateMessage} = myMessageStore();
 const fetchMessages = async (chatId: string) => {
 	const messages = await getMessagesForChat(chatId);
-	const chat = await getChatById(chatId);
+	const chat: Chat =  {
+		...conversation,
+		image: conversationImage.value,
+
+		name: conversationName.value
+	}
 	clearMessages();
 	updateMessage(messages);
 	if(chat){
 		updateChat(chat as unknown as Chat)
 	}
-	console.log('messages', messages, 'chat', chat)
 }
 
 const me = reactive<{id: string | null, fullName: string | null}>({id:null, fullName:null })

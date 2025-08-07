@@ -42,6 +42,21 @@ export const useFirebase = () => {
     return null; // No user found
   };
 
+  const findUserById = async (db: Firestore, id: string) => {
+    const userRef = doc(db, "users", id);
+    const userSnap = await getDoc(userRef);
+  
+    if (userSnap.exists()) {
+      return {
+        id: userSnap.id,
+        ...userSnap.data() as User,
+      };
+    }
+  
+    return null;
+  };
+
+
   // Get a single user by ID
   const getUserById = (db: Firestore, userId: string) => {
     const userRef = doc(db, "users", userId);
@@ -72,6 +87,7 @@ export const useFirebase = () => {
     getUserById,
     updateUserById,
     deleteUserById,
-    setUserWithCustomId
+    setUserWithCustomId,
+    findUserById
   };
 };

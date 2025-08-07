@@ -25,6 +25,10 @@ export const myMessageStore = defineStore("myMessages", {
 		});
 	},
 
+  getMessages(){
+    return this.$state.messages
+  },
+
   clearMessages (){
     this.$state.messages = [];
   },
